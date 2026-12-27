@@ -1,0 +1,22 @@
+version: "1.0"
+
+weights:
+  macro_fundamentals: 20
+  liquidity_conditions: 20
+  bond_market_signals: 15
+  equity_fundamentals: 15
+  technical_signals: 15
+  valuation_relative_attractiveness: 15
+
+attractiveness_bands:
+  strongly_attractive_min: 60
+  attractive_min: 30
+  unattractive_max: -30
+  strongly_unattractive_max: -60
+
+position_size_factors:
+  STRONGLY_ATTRACTIVE: 1.0
+  ATTRACTIVE: 0.5
+  NEUTRAL: 0.0
+  UNATTRACTIVE: 0.0
+  STRONGLY_UNATTRACTIVE: 0.0

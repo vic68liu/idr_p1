@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idr"
+version = "1.0.0"
+description = "Investment Decision & Risk Management Agent (IDR) deterministic decision and risk engine — P1"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+idr = "idr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["idr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

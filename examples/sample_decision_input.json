@@ -1,0 +1,161 @@
+{
+  "analysis_id": "ANALYSIS-001",
+  "timestamp": "2026-12-26T09:00:00+08:00",
+  "decision_context": {
+    "decision_timestamp": "2026-12-26T09:30:00+08:00",
+    "decision_id": "DEC-20261226-001",
+    "sequence": 1
+  },
+  "market_regime": {
+    "classification": "disinflationary_growth",
+    "confidence": 0.72,
+    "evidence": [
+      "Inflation is easing gradually while growth remains resilient.",
+      "Policy stance is mildly restrictive but liquidity is stable."
+    ]
+  },
+  "market_conditions": {
+    "real_yields_direction": "stable",
+    "usd_direction": "stable",
+    "liquidity_direction": "expanding"
+  },
+  "specialist_agents": {
+    "macro": {
+      "direction": "constructive",
+      "score": 60,
+      "confidence": 0.72,
+      "horizon": "6-12 months",
+      "evidence": ["Disinflation trend intact", "Growth momentum positive"],
+      "data_quality": "validated",
+      "as_of": "2026-12-26T08:15:00+08:00",
+      "key_assumptions": ["No major supply shock"]
+    },
+    "liquidity": {
+      "direction": "supportive",
+      "score": 45,
+      "confidence": 0.68,
+      "horizon": "3-6 months",
+      "evidence": ["Central bank balance sheets stable", "Credit conditions orderly"],
+      "data_quality": "validated",
+      "as_of": "2026-12-26T08:20:00+08:00",
+      "key_assumptions": ["Policy path unchanged"]
+    },
+    "bond": {
+      "direction": "constructive",
+      "score": 35,
+      "confidence": 0.70,
+      "horizon": "3-6 months",
+      "evidence": ["Yield curve stable", "Real yields range-bound"],
+      "data_quality": "validated",
+      "as_of": "2026-12-26T08:25:00+08:00",
+      "key_assumptions": ["Term premium stable"]
+    },
+    "equity": {
+      "direction": "constructive",
+      "score": 55,
+      "confidence": 0.66,
+      "horizon": "6-12 months",
+      "evidence": ["Earnings momentum resilient", "Valuations near historical average"],
+      "data_quality": "validated",
+      "as_of": "2026-12-26T08:30:00+08:00",
+      "key_assumptions": ["Earnings growth positive"]
+    },
+    "technical": {
+      "direction": "constructive",
+      "score": 50,
+      "confidence": 0.65,
+      "horizon": "1-3 months",
+      "evidence": ["Trend above 200-day average", "Momentum positive"],
+      "data_quality": "validated",
+      "as_of": "2026-12-26T08:35:00+08:00",
+      "key_assumptions": ["No trend break"]
+    },
+    "risk": {
+      "direction": "balanced",
+      "score": 10,
+      "confidence": 0.80,
+      "horizon": "daily",
+      "evidence": ["Portfolio exposures within configured limits"],
+      "data_quality": "validated",
+      "as_of": "2026-12-26T08:40:00+08:00",
+      "key_assumptions": ["No sudden correlation regime shift"]
+    }
+  },
+  "assets": [
+    {
+      "asset": "global_equities",
+      "name": "Global equities",
+      "asset_class": "equity",
+      "sector": "global_equity",
+      "region": "global",
+      "currency": "USD",
+      "components": {
+        "macro_fundamentals": 80,
+        "liquidity_conditions": 70,
+        "bond_market_signals": 60,
+        "equity_fundamentals": 80,
+        "technical_signals": 75,
+        "valuation_relative_attractiveness": 35
+      },
+      "volatility": 0.16,
+      "stop_loss_distance": 0.08,
+      "liquidity": 0.90
+    },
+    {
+      "asset": "government_bonds",
+      "name": "Government bonds",
+      "asset_class": "bond",
+      "sector": "government_bonds",
+      "currency": "USD",
+      "components": {
+        "macro_fundamentals": 30,
+        "liquidity_conditions": 20,
+        "bond_market_signals": 30,
+        "equity_fundamentals": 0,
+        "technical_signals": 10,
+        "valuation_relative_attractiveness": 20
+      },
+      "volatility": 0.06,
+      "stop_loss_distance": 0.04,
+      "liquidity": 0.95
+    },
+    {
+      "asset": "gold",
+      "name": "Gold",
+      "asset_class": "gold",
+      "sector": "precious_metals",
+      "currency": "USD",
+      "components": {
+        "macro_fundamentals": 10,
+        "liquidity_conditions": 20,
+        "bond_market_signals": 0,
+        "equity_fundamentals": -10,
+        "technical_signals": 10,
+        "valuation_relative_attractiveness": -5
+      },
+      "volatility": 0.14,
+      "stop_loss_distance": 0.07,
+      "liquidity": 0.90
+    }
+  ],
+  "portfolio": {
+    "total_value": 100000,
+    "currency": "USD",
+    "positions": [
+      { "symbol": "SPY", "asset_class": "equity", "sector": "us_equity", "currency": "USD", "weight": 0.14 },
+      { "symbol": "TLT", "asset_class": "bond", "sector": "us_treasury", "currency": "USD", "weight": 0.14 },
+      { "symbol": "GLD", "asset_class": "commodity", "sector": "commodities", "currency": "USD", "weight": 0.10 },
+      { "symbol": "EFA", "asset_class": "equity", "sector": "intl_equity", "currency": "EUR", "region": "developed_europe", "weight": 0.10 },
+      { "symbol": "BNDX", "asset_class": "bond", "sector": "intl_bonds", "currency": "EUR", "weight": 0.10 },
+      { "symbol": "CASH", "asset_class": "cash", "sector": "cash", "currency": "USD", "weight": 0.10 }
+    ],
+    "drawdown": 0.05,
+    "max_pairwise_correlation": 0.55
+  },
+  "data_quality": {
+    "status": "validated",
+    "critical_missing_fields": [],
+    "last_updated": "2026-12-26T08:45:00+08:00",
+    "sources": ["macro_feed", "market_feed_a"]
+  }
+}

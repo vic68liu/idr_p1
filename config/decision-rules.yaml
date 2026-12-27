@@ -1,0 +1,76 @@
+version: "1.0"
+
+schema:
+  required_fields:
+    - analysis_id
+    - market_regime
+    - specialist_agents
+    - assets
+    - data_quality
+  required_specialist_agents:
+    - macro
+    - liquidity
+    - bond
+    - equity
+    - technical
+    - risk
+  required_asset_fields:
+    - asset
+    - asset_class
+    - components
+  required_asset_components:
+    - macro_fundamentals
+    - liquidity_conditions
+    - bond_market_signals
+    - equity_fundamentals
+    - technical_signals
+    - valuation_relative_attractiveness
+
+data_quality:
+  max_age_days: 5
+  invalid_statuses:
+    - invalid
+    - failed
+    - missing
+    - error
+    - unusable
+  degraded_statuses:
+    - partial
+    - degraded
+    - unvalidated
+  allow_missing_critical_fields: false
+
+regime:
+  known_regimes:
+    - risk_on
+    - risk_off
+    - inflationary_growth
+    - stagflation
+    - disinflationary_growth
+    - recession
+    - liquidity_expansion
+    - liquidity_contraction
+    - uncertain
+    - transition
+  unclear_regimes:
+    - uncertain
+    - transition
+  min_confidence: 0.60
+
+conflicts:
+  direction_threshold: 30
+  liquidity_equity_opposition_score: 30
+  gold_attractiveness_threshold: 30
+  confidence_penalty_per_conflict: 0.05
+  min_decision_confidence: 0.40
+
+verification:
+  accepted_statuses:
+    - PASS
+    - CONDITIONAL
+    - FAIL
+    - PENDING
+  block_on_fail: true
+
+decision:
+  attractiveness_min: 30

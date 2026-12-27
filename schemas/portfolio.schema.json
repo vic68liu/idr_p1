@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idr.local/schemas/portfolio.schema.json",
+  "title": "IDR Portfolio",
+  "description": "Portfolio holdings and risk metrics used by the IDR risk management engine. Weights are fractions of total portfolio value (for example 0.14 = 14%).",
+  "type": "object",
+  "required": ["positions"],
+  "properties": {
+    "total_value": { "type": "number", "exclusiveMinimum": 0 },
+    "currency": { "type": "string" },
+    "positions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["symbol", "asset_class"],
+        "properties": {
+          "symbol": { "type": "string" },
+          "asset_class": { "type": "string" },
+          "sector": { "type": "string" },
+          "currency": { "type": "string" },
+          "region": { "type": "string" },
+          "weight": { "type": "number" },
+          "market_value": { "type": "number" }
+        },
+        "anyOf": [
+          { "required": ["weight"] },
+          { "required": ["market_value"] }
+        ]
+      }
+    },
+    "drawdown": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Current portfolio drawdown as a fraction (for example 0.08 = 8%)."
+    },
+    "max_pairwise_correlation": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Maximum pairwise correlation across portfolio holdings."
+    },
+    "stress_test_results": {
+      "type": ["object", "array", "null"],
+      "description": "Optional stress-test results. Full stress testing is planned for P3."
+    }
+  }
+}

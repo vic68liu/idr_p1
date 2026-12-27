@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idr.local/schemas/decision-output.schema.json",
+  "title": "IDR Decision Result",
+  "description": "Machine-readable risk-controlled investment decision output produced by IDR P1. It is a recommendation only and never implies execution.",
+  "type": "object",
+  "required": [
+    "decision_id",
+    "analysis_id",
+    "agent_version",
+    "decision_timestamp",
+    "decision_status",
+    "market_regime",
+    "portfolio_assessment",
+    "asset_opportunities",
+    "proposed_actions",
+    "risk_assessment",
+    "scenarios",
+    "invalidation_conditions",
+    "verification",
+    "findings",
+    "recommendations",
+    "human_approval_required"
+  ],
+  "properties": {
+    "decision_id": { "type": "string" },
+    "analysis_id": { "type": "string" },
+    "agent_version": { "type": "string" },
+    "decision_timestamp": { "type": "string" },
+    "decision_status": {
+      "type": "string",
+      "enum": ["READY_FOR_REVIEW", "CONDITIONAL", "BLOCKED", "NO_ACTION"]
+    },
+    "market_regime": {
+      "type": "object",
+      "required": ["classification", "confidence"],
+      "properties": {
+        "classification": { "type": "string" },
+        "confidence": { "type": "number" },
+        "is_unclear": { "type": "boolean" },
+        "known_regime": { "type": "boolean" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "conservative_sizing_applied": { "type": "boolean" }
+      }
+    },
+    "confidence": { "type": "object" },
+    "portfolio_assessment": {
+      "type": "object",
+      "required": ["portfolio_specific_approval"],
+      "properties": {
+        "portfolio_specific_approval": { "type": "boolean" }
+      }
+    },
+    "asset_opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset", "attractiveness_score", "classification"],
+        "properties": {
+          "asset": { "type": "string" },
+          "asset_class": { "type": "string" },
+          "attractiveness_score": { "type": "number", "minimum": -100, "maximum": 100 },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "STRONGLY_ATTRACTIVE",
+              "ATTRACTIVE",
+              "NEUTRAL",
+              "UNATTRACTIVE",
+              "STRONGLY_UNATTRACTIVE"
+            ]
+          },
+          "proposed_action": { "type": "string" }
+        }
+      }
+    },
+    "proposed_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["action", "asset", "risk_status"],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["PROPOSED_INCREASE", "HOLD", "REVIEW_REDUCTION", "AVOID", "HOLD_OR_CASH"]
+          },
+          "asset": { "type": "string" },
+          "risk_status": {
+            "type": "string",
+            "enum": [
+              "APPROVED",
+              "APPROVED_WITH_REDUCED_EXPOSURE",
+              "REQUIRES_REASSESSMENT",
+              "REJECTED",
+              "INSUFFICIENT_DATA",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "proposed_size_pct": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "risk_assessment": { "$ref": "risk-assessment.schema.json" },
+    "scenarios": {
+      "type": "object",
+      "properties": {
+        "provisional": { "type": "boolean" },
+        "bull": { "type": "object" },
+        "base": { "type": "object" },
+        "bear": { "type": "object" }
+      }
+    },
+    "invalidation_conditions": { "type": "array", "items": { "type": "string" } },
+    "disagreements": { "type": "array" },
+    "verification": {
+      "type": "object",
+      "required": ["tava_status", "verification_id"],
+      "properties": {
+        "tava_status": { "type": "string", "enum": ["PASS", "CONDITIONAL", "FAIL", "PENDING"] },
+        "verification_id": { "type": ["string", "null"] },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "finding_id",
+          "rule_id",
+          "category",
+          "severity",
+          "code",
+          "description",
+          "evidence",
+          "impact",
+          "recommendation",
+          "requires_human_approval"
+        ],
+        "properties": {
+          "finding_id": { "type": "string", "pattern": "^F[0-9]{3,}$" },
+          "rule_id": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": [
+              "INPUT_SCHEMA",
+              "DATA_QUALITY",
+              "DECISION_LOGIC",
+              "SIGNAL_CONFLICT",
+              "RISK",
+              "POSITION_SIZING",
+              "VERIFICATION"
+            ]
+          },
+          "severity": { "type": "string", "enum": ["CRITICAL", "MAJOR", "MINOR", "INFO"] },
+          "code": { "type": "string" },
+          "description": { "type": "string" },
+          "evidence": { "type": "string" },
+          "impact": { "type": "string" },
+          "recommendation": { "type": "string" },
+          "requires_human_approval": { "type": "boolean" }
+        }
+      }
+    },
+    "critical_issues": { "type": "integer", "minimum": 0 },
+    "major_issues": { "type": "integer", "minimum": 0 },
+    "minor_issues": { "type": "integer", "minimum": 0 },
+    "info_issues": { "type": "integer", "minimum": 0 },
+    "recommendations": { "type": "array", "items": { "type": "string" } },
+    "human_approval_required": { "type": "boolean" },
+    "learning_candidates": { "type": "array" },
+    "rule_change_proposals": { "type": "array" },
+    "metadata": { "type": "object" }
+  }
+}

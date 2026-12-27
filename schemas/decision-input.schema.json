@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idr.local/schemas/decision-input.schema.json",
+  "title": "IDR Decision Input",
+  "description": "Upstream intelligence, portfolio state, and constraints submitted to the Investment Decision & Risk Management Agent (IDR) for a risk-controlled decision.",
+  "type": "object",
+  "required": [
+    "analysis_id",
+    "timestamp",
+    "market_regime",
+    "specialist_agents",
+    "assets",
+    "data_quality"
+  ],
+  "properties": {
+    "analysis_id": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string" },
+    "decision_context": {
+      "type": "object",
+      "properties": {
+        "decision_timestamp": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "sequence": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "market_regime": {
+      "type": "object",
+      "required": ["classification", "confidence"],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "examples": [
+            "risk_on",
+            "risk_off",
+            "inflationary_growth",
+            "stagflation",
+            "disinflationary_growth",
+            "recession",
+            "liquidity_expansion",
+            "liquidity_contraction",
+            "uncertain",
+            "transition"
+          ]
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "market_conditions": {
+      "type": "object",
+      "properties": {
+        "real_yields_direction": { "type": "string", "enum": ["rising", "falling", "stable"] },
+        "usd_direction": { "type": "string", "enum": ["strengthening", "weakening", "stable"] },
+        "liquidity_direction": { "type": "string", "enum": ["expanding", "contracting", "stable"] }
+      }
+    },
+    "specialist_agents": {
+      "type": "object",
+      "required": ["macro", "liquidity", "bond", "equity", "technical", "risk"],
+      "properties": {
+        "macro": { "$ref": "#/$defs/specialist_output" },
+        "liquidity": { "$ref": "#/$defs/specialist_output" },
+        "bond": { "$ref": "#/$defs/specialist_output" },
+        "equity": { "$ref": "#/$defs/specialist_output" },
+        "technical": { "$ref": "#/$defs/specialist_output" },
+        "risk": { "$ref": "#/$defs/specialist_output" }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/asset_entry" }
+    },
+    "portfolio": {
+      "anyOf": [
+        { "$ref": "portfolio.schema.json" },
+        { "type": "null" }
+      ]
+    },
+    "constraints": {
+      "type": "object",
+      "description": "Optional portfolio constraints. They can only tighten configured limits, never loosen them.",
+      "properties": {
+        "max_drawdown_pct": { "type": "number", "minimum": 0 },
+        "max_single_asset_exposure_pct": { "type": "number", "minimum": 0 }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "required": ["status", "critical_missing_fields"],
+      "properties": {
+        "status": { "type": "string", "examples": ["validated", "partial", "invalid"] },
+        "critical_missing_fields": { "type": "array", "items": { "type": "string" } },
+        "last_updated": { "type": "string" },
+        "sources": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "tava_status": { "type": "string", "enum": ["PASS", "CONDITIONAL", "FAIL", "PENDING"] },
+        "verification_id": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "$defs": {
+    "specialist_output": {
+      "type": "object",
+      "required": ["direction", "score", "confidence"],
+      "properties": {
+        "direction": { "type": "string" },
+        "score": { "type": "number", "minimum": -100, "maximum": 100 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "horizon": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "data_quality": { "type": "string" },
+        "as_of": { "type": "string" },
+        "key_assumptions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "asset_entry": {
+      "type": "object",
+      "required": ["asset", "asset_class", "components"],
+      "properties": {
+        "asset": { "type": "string" },
+        "symbol": { "type": "string" },
+        "name": { "type": "string" },
+        "asset_class": { "type": "string" },
+        "sector": { "type": "string" },
+        "region": { "type": "string" },
+        "currency": { "type": "string" },
+        "components": {
+          "type": "object",
+          "required": [
+            "macro_fundamentals",
+            "liquidity_conditions",
+            "bond_market_signals",
+            "equity_fundamentals",
+            "technical_signals",
+            "valuation_relative_attractiveness"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "macro_fundamentals": { "type": "number", "minimum": -100, "maximum": 100 },
+            "liquidity_conditions": { "type": "number", "minimum": -100, "maximum": 100 },
+            "bond_market_signals": { "type": "number", "minimum": -100, "maximum": 100 },
+            "equity_fundamentals": { "type": "number", "minimum": -100, "maximum": 100 },
+            "technical_signals": { "type": "number", "minimum": -100, "maximum": 100 },
+            "valuation_relative_attractiveness": { "type": "number", "minimum": -100, "maximum": 100 }
+          }
+        },
+        "volatility": { "type": "number", "exclusiveMinimum": 0 },
+        "stop_loss_distance": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "liquidity": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

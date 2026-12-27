@@ -1,0 +1,37 @@
+version: "1.0"
+
+agent:
+  id: investment-decision-risk
+  version: "1.0.0"
+
+portfolio:
+  currency: USD
+  investment_horizon: medium_term
+  risk_profile: moderate
+
+risk_controls:
+  max_single_asset_exposure_pct: 15
+  max_single_sector_exposure_pct: 30
+  max_equity_exposure_pct: 70
+  max_currency_exposure_pct: 70
+  max_portfolio_drawdown_pct: 15
+  max_portfolio_correlation: 0.80
+  max_gross_exposure_pct: 100
+  require_stress_testing: false
+
+  require_data_validation: true
+  require_human_approval: true
+
+decision:
+  market_scope: global
+  analysis_frequency: daily
+
+  allow_hold_decision: true
+  allow_cash_allocation: true
+  allow_short_positions: false
+  allow_leverage: false
+
+verification:
+  required_agent: tava
+  block_on_critical_failure: true
+  require_audit_trail: true

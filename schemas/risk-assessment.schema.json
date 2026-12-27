@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idr.local/schemas/risk-assessment.schema.json",
+  "title": "IDR Risk Assessment",
+  "description": "Risk gate result produced by the IDR Risk Management Engine.",
+  "type": "object",
+  "required": [
+    "status",
+    "hard_limit_breaches",
+    "limit_checks",
+    "position_sizing_method"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "APPROVED",
+        "APPROVED_WITH_REDUCED_EXPOSURE",
+        "REQUIRES_REASSESSMENT",
+        "REJECTED",
+        "INSUFFICIENT_DATA"
+      ]
+    },
+    "hard_limit_breaches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "limit", "actual", "rule_id"],
+        "properties": {
+          "check": { "type": "string" },
+          "limit": { "type": "number" },
+          "actual": { "type": "number" },
+          "rule_id": { "type": "string" }
+        }
+      }
+    },
+    "limit_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "limit", "actual", "unit", "status"],
+        "properties": {
+          "check": { "type": "string" },
+          "limit": { "type": ["number", "null"] },
+          "actual": { "type": ["number", "null"] },
+          "unit": { "type": "string" },
+          "status": { "type": "string", "enum": ["PASS", "FAIL", "MISSING"] },
+          "severity": { "type": "string" }
+        }
+      }
+    },
+    "risk_budget": { "type": "object" },
+    "position_sizing_method": { "type": "object" },
+    "stress_test_results": { "type": "array" },
+    "stress_testing_status": { "type": "string" }
+  }
+}
